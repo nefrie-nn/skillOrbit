@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SkillOrbit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
@@ -11,9 +14,11 @@
 
   <!-- Тёмная тема по умолчанию -->
   <script>
-    if (localStorage.getItem("so_theme") === "light") {
-      document.documentElement.classList.add("light");
-    }
+    try {
+      if (localStorage.getItem("so_theme") === "light") {
+        document.documentElement.classList.add("light");
+      }
+    } catch (_) {}
   </script>
   
   <!-- 1. Официальный CDN Tailwind CSS -->
@@ -566,7 +571,7 @@
   <div id="cursor-glow" class="cursor-glow pointer-events-none fixed top-0 left-0 w-28 h-28 rounded-full bg-accent/[0.09] blur-2xl transition-transform duration-75 ease-out z-50 hidden md:block"></div>
 
   <!-- ================= JAVASCRIPT ================= -->
-  <script src="./script.js?v=4"></script>
+  <script src="./script.js?v=4" defer></script>
 
 </body>
 </html>

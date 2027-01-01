@@ -194,19 +194,79 @@ const translations = {
   }
 };
 
+// ================= SAFE STORAGE & DOM CACHE =================
+function safeStorageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (_) {
+    return null;
+  }
+}
+
+function safeStorageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (_) {}
+}
+
+function getSubmittedEmails() {
+  try {
+    const parsed = JSON.parse(safeStorageGet("so_waitlist") || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveSubmittedEmail(email) {
+  const list = getSubmittedEmails();
+  if (!list.includes(email)) {
+    list.push(email);
+    safeStorageSet("so_waitlist", JSON.stringify(list));
+  }
+}
+
+const domCache = {
+  ready: false,
+  sunIcon: null,
+  moonIcon: null,
+  i18nNodes: [],
+  placeholderNodes: [],
+  langLabel: null,
+  langOptions: [],
+  langDropdown: null,
+  langMenu: null,
+  langArrow: null,
+  langBtn: null,
+};
+
+function initDomCache() {
+  if (domCache.ready) return;
+  domCache.sunIcon = document.getElementById("theme-icon-sun");
+  domCache.moonIcon = document.getElementById("theme-icon-moon");
+  domCache.i18nNodes = Array.from(document.querySelectorAll("[data-i18n]"));
+  domCache.placeholderNodes = Array.from(document.querySelectorAll("[data-i18n-placeholder]"));
+  domCache.langLabel = document.getElementById("current-lang-label");
+  domCache.langOptions = Array.from(document.querySelectorAll(".lang-option"));
+  domCache.langDropdown = document.getElementById("lang-dropdown");
+  domCache.langMenu = document.getElementById("lang-dropdown-menu");
+  domCache.langArrow = document.getElementById("lang-dropdown-arrow");
+  domCache.langBtn = document.getElementById("lang-dropdown-btn");
+  domCache.ready = true;
+}
+
 // ================= THEME SWITCHER LOGIC =================
 function applyTheme(theme) {
+  initDomCache();
   const isLight = theme === "light";
   document.documentElement.classList.toggle("light", isLight);
 
-  const sunIcon = document.getElementById("theme-icon-sun");
-  const moonIcon = document.getElementById("theme-icon-moon");
-  if (sunIcon && moonIcon) {
-    sunIcon.classList.toggle("hidden", isLight);
-    moonIcon.classList.toggle("hidden", !isLight);
+  if (domCache.sunIcon && domCache.moonIcon) {
+    domCache.sunIcon.classList.toggle("hidden", isLight);
+    domCache.moonIcon.classList.toggle("hidden", !isLight);
   }
 
-  localStorage.setItem("so_theme", theme);
+  safeStorageSet("so_theme", theme);
 }
 
 function toggleTheme() {
@@ -215,29 +275,37 @@ function toggleTheme() {
 }
 
 // ================= LANGUAGE DROPDOWN LOGIC =================
-function setLang(lang) {
-  const dict = translations[lang] || translations.ru;
-  document.documentElement.lang = lang;
+function closeLangDropdown() {
+  initDomCache();
+  if (domCache.langMenu) domCache.langMenu.classList.add("hidden");
+  if (domCache.langArrow) domCache.langArrow.classList.remove("rotate-180");
+  if (domCache.langBtn) domCache.langBtn.setAttribute("aria-expanded", "false");
+}
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
+function setLang(lang) {
+  initDomCache();
+  const normalizedLang = translations[lang] ? lang : "ru";
+  const dict = translations[normalizedLang];
+  document.documentElement.lang = normalizedLang;
+
+  domCache.i18nNodes.forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) {
       el.textContent = dict[key];
     }
   });
 
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+  domCache.placeholderNodes.forEach((el) => {
     const key = el.getAttribute("data-i18n-placeholder");
     if (dict[key]) {
       el.placeholder = dict[key];
     }
   });
 
-  const label = document.getElementById("current-lang-label");
-  if (label) label.textContent = lang.toUpperCase();
+  if (domCache.langLabel) domCache.langLabel.textContent = normalizedLang.toUpperCase();
 
-  document.querySelectorAll(".lang-option").forEach((opt) => {
-    const isSelected = opt.getAttribute("data-lang") === lang;
+  domCache.langOptions.forEach((opt) => {
+    const isSelected = opt.getAttribute("data-lang") === normalizedLang;
     if (isSelected) {
       opt.classList.remove("font-medium", "text-text-secondary");
       opt.classList.add("font-bold", "text-accent", "bg-accent/10");
@@ -247,41 +315,34 @@ function setLang(lang) {
     }
   });
 
-  localStorage.setItem("so_lang", lang);
+  safeStorageSet("so_lang", normalizedLang);
 }
 
 function toggleLangDropdown(event) {
   if (event) event.stopPropagation();
-  const menu = document.getElementById("lang-dropdown-menu");
-  const arrow = document.getElementById("lang-dropdown-arrow");
-  const btn = document.getElementById("lang-dropdown-btn");
-  if (!menu) return;
+  initDomCache();
+  if (!domCache.langMenu) return;
 
-  const isHidden = menu.classList.contains("hidden");
-  menu.classList.toggle("hidden", !isHidden);
-  if (arrow) arrow.classList.toggle("rotate-180", isHidden);
-  if (btn) btn.setAttribute("aria-expanded", String(isHidden));
+  const isHidden = domCache.langMenu.classList.contains("hidden");
+  domCache.langMenu.classList.toggle("hidden", !isHidden);
+  if (domCache.langArrow) domCache.langArrow.classList.toggle("rotate-180", isHidden);
+  if (domCache.langBtn) domCache.langBtn.setAttribute("aria-expanded", String(isHidden));
 }
 
 function selectLang(lang) {
   setLang(lang);
-  const menu = document.getElementById("lang-dropdown-menu");
-  const arrow = document.getElementById("lang-dropdown-arrow");
-  const btn = document.getElementById("lang-dropdown-btn");
-  if (menu) menu.classList.add("hidden");
-  if (arrow) arrow.classList.remove("rotate-180");
-  if (btn) btn.setAttribute("aria-expanded", "false");
+  closeLangDropdown();
 }
 
 document.addEventListener("click", (e) => {
-  const dropdown = document.getElementById("lang-dropdown");
-  const menu = document.getElementById("lang-dropdown-menu");
-  const arrow = document.getElementById("lang-dropdown-arrow");
-  const btn = document.getElementById("lang-dropdown-btn");
-  if (dropdown && !dropdown.contains(e.target) && menu && !menu.classList.contains("hidden")) {
-    menu.classList.add("hidden");
-    if (arrow) arrow.classList.remove("rotate-180");
-    if (btn) btn.setAttribute("aria-expanded", "false");
+  initDomCache();
+  if (
+    domCache.langDropdown &&
+    !domCache.langDropdown.contains(e.target) &&
+    domCache.langMenu &&
+    !domCache.langMenu.classList.contains("hidden")
+  ) {
+    closeLangDropdown();
   }
 });
 
@@ -308,7 +369,7 @@ async function handleWaitlistSubmit(event) {
     }, 3000);
   };
 
-  const submittedEmails = JSON.parse(localStorage.getItem("so_waitlist") || "[]");
+  const submittedEmails = getSubmittedEmails();
   if (submittedEmails.includes(email)) {
     submitBtn.disabled = true;
     submitBtn.innerText = "ALREADY IN! ✓";
@@ -322,6 +383,9 @@ async function handleWaitlistSubmit(event) {
   submitBtn.innerText = "SENDING...";
   submitBtn.style.opacity = "0.7";
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
+
   try {
     const response = await fetch("/api/send-receipt", {
       method: "POST",
@@ -329,12 +393,13 @@ async function handleWaitlistSubmit(event) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ email }),
+      signal: controller.signal,
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (response.ok) {
-      localStorage.setItem("so_waitlist", JSON.stringify([...submittedEmails, email]));
+      saveSubmittedEmail(email);
 
       submitBtn.innerText = "ADDED! ✨";
       submitBtn.style.opacity = "1";
@@ -344,7 +409,7 @@ async function handleWaitlistSubmit(event) {
       form.reset();
       resetButton();
     } else if (response.status === 409) {
-      localStorage.setItem("so_waitlist", JSON.stringify([...submittedEmails, email]));
+      saveSubmittedEmail(email);
 
       submitBtn.innerText = "ALREADY IN! ✓";
       submitBtn.style.opacity = "1";
@@ -364,15 +429,19 @@ async function handleWaitlistSubmit(event) {
       "w-full sm:w-auto bg-rose-500 text-white font-extrabold text-xs uppercase tracking-wider px-7 py-4 rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(244,63,94,0.4)] cursor-pointer whitespace-nowrap";
 
     resetButton();
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
 // ================= INIT =================
 document.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = localStorage.getItem("so_theme") || "light";
+  initDomCache();
+
+  const savedTheme = safeStorageGet("so_theme") || "dark";
   applyTheme(savedTheme);
 
-  const savedLang = localStorage.getItem("so_lang") || "ru";
+  const savedLang = safeStorageGet("so_lang") || "ru";
   setLang(savedLang);
 
   const heroForm = document.getElementById("hero-form");
@@ -382,19 +451,37 @@ document.addEventListener("DOMContentLoaded", () => {
   if (ctaForm) ctaForm.addEventListener("submit", handleWaitlistSubmit);
 
   const cursorGlow = document.getElementById("cursor-glow");
-  if (cursorGlow) {
-    document.addEventListener("mousemove", (e) => {
-      cursorGlow.style.transform = `translate(${e.clientX - 56}px, ${e.clientY - 56}px)`;
-    });
+  if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
+    let mouseX = 0;
+    let mouseY = 0;
+    let rafId = null;
+
+    const updateGlow = () => {
+      cursorGlow.style.transform = `translate3d(${mouseX - 56}px, ${mouseY - 56}px, 0)`;
+      rafId = null;
+    };
+
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (rafId === null) {
+          rafId = requestAnimationFrame(updateGlow);
+        }
+      },
+      { passive: true }
+    );
   }
 
   const animBlocks = document.querySelectorAll("[data-anim]");
   if (animBlocks.length) {
     const observer = new IntersectionObserver(
-      (entries) => {
+      (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in-view");
+            obs.unobserve(entry.target);
           }
         });
       },

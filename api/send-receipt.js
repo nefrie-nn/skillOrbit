@@ -1,14 +1,57 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
+const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  const configured = process.env.FRONTEND_URL?.replace(/\/+$/, "");
+  const allowed = new Set(
+    [
+      configured,
+      "https://skillorbit.xyz",
+      "https://www.skillorbit.xyz",
+    ].filter(Boolean)
+  );
+
+  if (allowed.has(origin)) return true;
+
+  try {
+    const { hostname } = new URL(origin);
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname.endsWith(".vercel.app")
+    );
+  } catch {
+    return false;
+  }
+}
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  const origin = req.headers.origin;
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
+  if (origin && isAllowedOrigin(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+
   if (req.method === "OPTIONS") return res.status(200).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST, OPTIONS");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  if (origin && !isAllowedOrigin(origin)) {
+    return res.status(403).json({ error: "Origin not allowed" });
+  }
+
+  if (!resend) {
+    return res.status(500).json({ error: "Email service is not configured" });
+  }
 
   try {
     const { email } = req.body || {};
@@ -18,6 +61,10 @@ export default async function handler(req, res) {
     }
 
     const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail.length > 254 || !EMAIL_REGEX.test(cleanEmail)) {
+      return res.status(400).json({ error: "Invalid email format" });
+    }
+
     const audienceId = process.env.RESEND_AUDIENCE_ID;
     const adminEmail = process.env.ADMIN_EMAIL || "iakovan2329@gmail.com";
     const senderEmail = process.env.EMAIL_FROM || "SkillOrbit <waitlist@skillorbit.xyz>";
@@ -36,11 +83,15 @@ export default async function handler(req, res) {
         });
       }
 
-      await resend.contacts.create({
+      const { error: createContactError } = await resend.contacts.create({
         email: cleanEmail,
         audienceId,
         unsubscribed: false,
       });
+
+      if (createContactError) {
+        console.error("[Resend Contact Create Error]:", createContactError);
+      }
     }
 
     const [userMail, adminMail] = await Promise.all([
@@ -79,6 +130,10 @@ export default async function handler(req, res) {
       }),
     ]);
 
+    if (adminMail.error) {
+      console.error("[Resend Admin Mail Error]:", adminMail.error);
+    }
+
     if (userMail.error) {
       return res.status(400).json({ error: userMail.error.message });
     }
@@ -88,6 +143,7 @@ export default async function handler(req, res) {
       data: { userEmailId: userMail.data?.id, adminEmailId: adminMail.data?.id },
     });
   } catch (err) {
+    console.error("[Send Receipt Error]:", err);
     return res.status(500).json({ error: err.message || "Internal Server Error" });
   }
 }
