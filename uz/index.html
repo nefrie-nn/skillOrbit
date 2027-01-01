@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillOrbit — Talabalar uchun ko‘nikma almashish va kurslar</title>
+  <meta name="description" content="Tengdoshlaring bilan ko‘nikma almash va qiyin mavzuni bitta qo‘ng‘iroqda tushunib ol. Python, oliy matematika, Figma, ingliz tili, gitara. SkillOrbit ishga tushishidan oldin joyingni band qil.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1C1853">
+  <link rel="canonical" href="https://www.skillorbit.xyz/uz/">
+  <link rel="alternate" hreflang="ru" href="https://www.skillorbit.xyz/">
+  <link rel="alternate" hreflang="uz" href="https://www.skillorbit.xyz/uz/">
+  <link rel="alternate" hreflang="en" href="https://www.skillorbit.xyz/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.skillorbit.xyz/">
+
+  <!-- Open Graph / Telegram / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkillOrbit">
+  <meta property="og:url" content="https://www.skillorbit.xyz/uz/">
+  <meta property="og:title" content="SkillOrbit — Ko‘nikmalarni tengdoshlaring bilan almash">
+  <meta property="og:description" content="Bilganingni boshqaga o‘rgat va qiyin mavzuni bitta qo‘ng‘iroqda hal qil. Kod, oliy matematika, dizayn, tillar va imtihonlarga tayyorgarlik.">
+  <meta property="og:image" content="https://www.skillorbit.xyz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SkillOrbit — платформа обмена навыками и курсов">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:locale:alternate" content="uz_UZ">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SkillOrbit — Ko‘nikmalarni tengdoshlaring bilan almash">
+  <meta name="twitter:description" content="Odamlar ko‘nikma almashadigan va kurslar topadigan platforma. UZ · RU · EN.">
+  <meta name="twitter:image" content="https://www.skillorbit.xyz/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.skillorbit.xyz/#organization",
+          "name": "SkillOrbit",
+          "url": "https://www.skillorbit.xyz/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.skillorbit.xyz/favicon.png"
+          },
+          "email": "waitlist@skillorbit.xyz",
+          "sameAs": [
+            "https://www.instagram.com/skillorbit.uz"
+          ],
+          "description": "Odamlar ko‘nikma almashadigan va kurslar topadigan platforma."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.skillorbit.xyz/#website",
+          "url": "https://www.skillorbit.xyz/",
+          "name": "SkillOrbit",
+          "publisher": {
+            "@id": "https://www.skillorbit.xyz/#organization"
+          },
+          "inLanguage": ["ru", "uz", "en"]
+        }
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png?v=3">
+
+  <!-- Светлая тема по умолчанию (Brandbook V1.0) -->
+  <script>
+    try {
+      if (localStorage.getItem("so_theme") === "dark") {
+        document.documentElement.classList.remove("light");
+      }
+    } catch (_) {}
+  </script>
+  
+  <!-- 1. Официальный CDN Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 2. Конфигурация адаптивных цветов SkillOrbit (Brandbook V1.0) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'dark-main': 'var(--bg-main)',
+            'dark-header': 'var(--bg-header)',
+            'dark-surface': 'var(--bg-surface)',
+            'dark-card': 'var(--bg-card)',
+            'dark-card-elevated': 'var(--bg-card-elevated)',
+            'dark-input': 'var(--bg-input)',
+            'dark-border': 'var(--border-color)',
+            'dark-muted': 'var(--text-muted)',
+            'text-primary': 'var(--text-primary)',
+            'text-heading': 'var(--text-heading)',
+            'text-secondary': 'var(--text-secondary)',
+            'accent': 'rgb(var(--accent-rgb) / <alpha-value>)',
+            'accent-fg': 'var(--accent-fg)',
+            'brand-deep': '#1C1853',
+            'brand-black': '#0A0A12',
+            'brand-mist': '#F3F2FA',
+          },
+          fontFamily: {
+            lilex: ['Lilex', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- 3. Кастомные стили и анимации -->
+  <link rel="stylesheet" href="/style.css?v=8">
+</head>
+<body class="bg-dark-main min-h-[100dvh] text-text-primary font-sans antialiased overflow-x-hidden transition-colors duration-300">
+  
+  <!-- ================= SUBTLE EDITORIAL GRID BACKGROUND ================= -->
+  <div class="brand-grid-bg fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 w-full bg-dark-header backdrop-blur-md border-b border-dark-border flex flex-col items-center px-4 sm:px-6 z-30 transition-colors duration-300">
+    <div class="w-full max-w-[1152px] h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo (Brandbook: фирменный цвет на светлой подложке + охранное поле) -->
+      <a href="#" class="flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-accent rounded-2xl py-1 pr-2">
+        <div class="w-11 h-11 rounded-2xl bg-white border border-dark-border flex items-center justify-center p-2 shadow-[0_2px_10px_rgba(28,24,83,0.06)] shrink-0" aria-hidden="true">
+          <img src="/favicon.svg" alt="SkillOrbit" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col">
+          <span class="text-text-heading font-extrabold text-xl leading-tight tracking-tight">SkillOrbit</span>
+          <span class="text-dark-muted text-[9px] font-semibold tracking-[0.14em] uppercase leading-tight mt-0.5" data-i18n="slogan">SKILLS MOVE YOU FORWARD</span>
+        </div>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Основная навигация">
+        <a href="#problem-solution" class="text-text-secondary hover:text-text-heading text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap" data-i18n="nav_problem">Nega SkillOrbit</a>
+        <a href="#swaps" class="text-text-secondary hover:text-text-heading text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap" data-i18n="nav_swaps">Almashuv misollari</a>
+        <a href="#roles" class="text-text-secondary hover:text-text-heading text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap" data-i18n="nav_roles">O‘rganish va o‘rgatish</a>
+        <a href="#process" class="text-text-secondary hover:text-text-heading text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap" data-i18n="nav_process">Qanday ishlaydi</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Переключатель темы -->
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          aria-label="Переключить тему"
+          title="Переключить тему"
+          class="w-10 h-10 rounded-full bg-dark-surface border border-dark-border hover:border-accent/50 hover:text-text-heading text-text-secondary flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
+        >
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path>
+          </svg>
+        </button>
+
+        <!-- Выпадающий список языков -->
+        <div class="relative" id="lang-dropdown">
+          <button 
+            type="button" 
+            id="lang-dropdown-btn"
+            onclick="toggleLangDropdown(event)"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="flex items-center gap-1.5 bg-dark-surface hover:border-accent/50 border border-dark-border text-text-primary text-xs font-bold uppercase px-3.5 py-2.5 rounded-full transition-all cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"></path>
+            </svg>
+            <span id="current-lang-label">UZ</span>
+            <svg id="lang-dropdown-arrow" class="w-3.5 h-3.5 text-dark-muted transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+            </svg>
+          </button>
+
+          <div 
+            id="lang-dropdown-menu" 
+            role="listbox"
+            class="hidden absolute right-0 mt-2 w-28 bg-dark-card-elevated border border-dark-border rounded-2xl shadow-xl py-1.5 z-50 overflow-hidden"
+          >
+            <button type="button" data-lang="ru" onclick="selectLang('ru')" class="lang-option w-full text-left px-4 py-2 text-xs font-bold text-accent bg-accent/10 hover:bg-accent/15 transition-colors flex items-center justify-between cursor-pointer">
+              <span>RU</span>
+              <span class="text-[10px] opacity-80">Рус</span>
+            </button>
+            <button type="button" data-lang="uz" onclick="selectLang('uz')" class="lang-option w-full text-left px-4 py-2 text-xs font-medium text-text-secondary hover:bg-accent/5 hover:text-text-primary transition-colors flex items-center justify-between cursor-pointer">
+              <span>UZ</span>
+              <span class="text-[10px] opacity-60">O‘zb</span>
+            </button>
+            <button type="button" data-lang="en" onclick="selectLang('en')" class="lang-option w-full text-left px-4 py-2 text-xs font-medium text-text-secondary hover:bg-accent/5 hover:text-text-primary transition-colors flex items-center justify-between cursor-pointer">
+              <span>EN</span>
+              <span class="text-[10px] opacity-60">Eng</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Кнопка Начать обмен -->
+        <a href="#waitlist" class="hidden md:flex items-center justify-center bg-accent hover:opacity-90 text-accent-fg text-xs tracking-wider uppercase font-bold px-6 py-3 rounded-full transition-all duration-200 whitespace-nowrap shadow-[0_6px_20px_rgba(var(--accent-rgb),0.18)]" data-i18n="btn_start">ALMASHISHNI BOSHLASH</a>
+
+        <!-- Кнопка Instagram -->
+        <a 
+          href="https://www.instagram.com/skillorbit.uz?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          aria-label="Instagram SkillOrbit"
+          class="hidden sm:flex w-10 h-10 rounded-full bg-dark-surface border border-dark-border hover:border-accent/50 hover:text-text-heading text-text-secondary items-center justify-center transition-all duration-200 shrink-0"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- Мобильное меню (бургер) -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="lg:hidden w-10 h-10 rounded-full bg-dark-surface border border-dark-border hover:border-accent/50 text-text-heading flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
+        >
+          <svg id="mobile-menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+          </svg>
+          <svg id="mobile-menu-icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Выпадающая мобильная навигация -->
+    <nav id="mobile-menu" class="hidden lg:hidden w-full max-w-[1152px] border-t border-dark-border py-4 flex flex-col gap-2" aria-label="Мобильная навигация">
+      <a href="#problem-solution" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-dark-surface hover:text-text-heading transition-colors" data-i18n="nav_problem">Nega SkillOrbit</a>
+      <a href="#swaps" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-dark-surface hover:text-text-heading transition-colors" data-i18n="nav_swaps">Almashuv misollari</a>
+      <a href="#roles" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-dark-surface hover:text-text-heading transition-colors" data-i18n="nav_roles">O‘rganish va o‘rgatish</a>
+      <a href="#process" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-dark-surface hover:text-text-heading transition-colors" data-i18n="nav_process">Qanday ishlaydi</a>
+      <a href="#waitlist" onclick="closeMobileMenu()" class="mt-2 flex items-center justify-center bg-accent text-accent-fg text-xs tracking-wider uppercase font-bold px-5 py-3.5 rounded-full transition-opacity hover:opacity-90" data-i18n="btn_start">ALMASHISHNI BOSHLASH</a>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN HERO SECTION ================= -->
+  <main class="w-full flex justify-center px-4 sm:px-6 md:px-8 pt-14 pb-24 overflow-hidden relative z-10">
+    <div class="w-full max-w-[1152px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      
+      <!-- ЛЕВАЯ КОЛОНКА: Орбиты с планетами (сохранены, палитра Brandbook V1.0) -->
+      <div class="lg:col-span-6 flex justify-center items-center relative min-h-[360px] sm:min-h-[460px] select-none orbit-container" data-anim>
+        <div class="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex items-center justify-center">
+          
+          <!-- Мягкий ореол под орбитами -->
+          <div class="orbit-backdrop absolute inset-6 rounded-full pointer-events-none" aria-hidden="true"></div>
+
+          <!-- СОЛНЦЕ В ЦЕНТРЕ (логотип на чистой белой подложке по брендбуку) -->
+          <div class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border border-dark-border flex items-center justify-center p-4 sm:p-5 shadow-[0_12px_36px_rgba(28,24,83,0.12)] transition-transform duration-300 ease-out hover:scale-105 cursor-pointer">
+            <img src="/favicon.svg" alt="SkillOrbit" class="w-full h-full object-contain select-none">
+          </div>
+          
+          <!-- Внешняя орбита -->
+          <div class="orbit-ring-outer orbit-dashed-outer absolute inset-0 border border-dashed rounded-full pointer-events-none">
+            <div class="planet-pos-1 pointer-events-auto cursor-pointer absolute w-[44px] h-[44px] rounded-full bg-[#1C1853] border-2 border-white ring-2 ring-dark-main shadow-[0_8px_20px_rgba(28,24,83,0.28)] transition-transform duration-300 ease-out hover:scale-[1.15]"></div>
+            <div class="planet-pos-2 pointer-events-auto cursor-pointer absolute w-[44px] h-[44px] rounded-full bg-[#4B44A8] border-2 border-white ring-2 ring-dark-main shadow-[0_8px_20px_rgba(75,68,168,0.28)] transition-transform duration-300 ease-out hover:scale-[1.15]"></div>
+            <div class="planet-pos-3 pointer-events-auto cursor-pointer absolute w-[44px] h-[44px] rounded-full bg-[#0A0A12] border-2 border-[#F3F2FA] ring-2 ring-dark-main shadow-[0_8px_20px_rgba(10,10,18,0.25)] transition-transform duration-300 ease-out hover:scale-[1.15]"></div>
+          </div>
+
+          <!-- Внутренняя орбита -->
+          <div class="orbit-ring-inner orbit-dashed-inner absolute inset-12 sm:inset-14 border border-dashed rounded-full pointer-events-none">
+            <div class="planet-inner-1 pointer-events-auto cursor-pointer absolute w-[36px] h-[36px] rounded-full bg-[#7C75D6] border-2 border-white ring-2 ring-dark-main shadow-[0_6px_16px_rgba(124,117,214,0.3)] transition-transform duration-300 ease-out hover:scale-[1.15]"></div>
+            <div class="planet-inner-2 pointer-events-auto cursor-pointer absolute w-[36px] h-[36px] rounded-full bg-[#F3F2FA] border-2 border-[#1C1853] ring-2 ring-dark-main shadow-[0_6px_16px_rgba(28,24,83,0.16)] transition-transform duration-300 ease-out hover:scale-[1.15]"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА: Текст и Форма -->
+      <div class="lg:col-span-6 flex flex-col items-start text-left gap-6 lg:pl-4">
+        
+        <span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-text-heading bg-dark-surface border border-dark-border px-3.5 py-1.5 rounded-full">
+          UZ · RU · EN
+        </span>
+
+        <h1 class="font-lilex font-extrabold text-3xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.08] text-text-heading uppercase break-words" data-i18n="hero_title">Ko‘nikmalarni tengdoshlaring bilan almash</h1>
+
+        <p class="text-[15px] sm:text-base text-text-secondary max-w-[540px] leading-relaxed" data-i18n="hero_desc">Bilganingni boshqaga o‘rgat va qiyin mavzuni bitta qo‘ng‘iroqda tushunib ol. Kod, oliy matematika, dizayn, tillar va imtihonlarga tayyorgarlik teng asosda.</p>
+
+        <form id="hero-form" class="w-full max-w-[490px] mt-1">
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full">
+            <label for="hero-email-input" class="sr-only">Ваш email</label>
+            <input 
+              id="hero-email-input"
+              type="email" 
+              name="email"
+              autocomplete="email"
+              inputmode="email"
+              data-i18n-placeholder="ph_email"
+              placeholder="you@email.com" 
+              class="w-full sm:flex-1 bg-dark-input border border-dark-border focus:border-accent focus:ring-2 focus:ring-accent/15 text-text-primary placeholder:text-dark-muted/70 text-base sm:text-sm rounded-2xl px-5 py-3.5 outline-none transition-all shadow-[0_2px_8px_rgba(28,24,83,0.04)]"
+              required
+            >
+            <button 
+              type="submit" 
+              class="w-full sm:w-auto bg-accent hover:opacity-92 text-accent-fg shadow-[0_8px_24px_rgba(var(--accent-rgb),0.22)] text-xs font-extrabold uppercase tracking-wider px-7 py-4 rounded-2xl transition-all duration-200 cursor-pointer disabled:opacity-50 whitespace-nowrap"
+              data-i18n="btn_waitlist"
+            >ERTA KIRISH OLISH</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PROBLEM & SOLUTION ================= -->
+  <section id="problem-solution" class="w-full flex justify-center px-[24px] py-16 relative z-10">
+    <div class="w-full max-w-[1152px] flex flex-col items-center gap-[48px]">
+      
+      <div class="w-full max-w-[820px] flex flex-col gap-4">
+        <div class="text-center">
+          <span class="text-xs font-bold tracking-widest uppercase text-accent" data-i18n="ps_badge">Tanish holatmi?</span>
+        </div>
+
+        <div class="self-start max-w-[92%] sm:max-w-[80%] bg-dark-card border border-dark-border rounded-2xl rounded-bl-sm px-5 py-4 sm:px-7 sm:py-5 shadow-md transition-colors duration-300">
+          <p class="font-lilex font-extrabold text-xl sm:text-3xl text-text-primary leading-snug" data-i18n="ps_dialog_q">— Dedlayndan oldin mavzuda qotib qoldingizmi?</p>
+        </div>
+
+        <div class="self-end max-w-[92%] sm:max-w-[80%] bg-dark-card border border-accent/40 rounded-2xl rounded-br-sm px-5 py-4 sm:px-7 sm:py-5 shadow-[0_6px_25px_rgba(var(--accent-rgb),0.12)] text-right transition-colors duration-300">
+          <p class="font-lilex font-extrabold text-xl sm:text-3xl text-accent leading-snug" data-i18n="ps_dialog_a">Qanday yordam berishni bilamiz! —</p>
+        </div>
+
+        <p class="text-center text-dark-muted text-sm md:text-base leading-relaxed max-w-[600px] mx-auto mt-1" data-i18n="ps_desc">Topshirishga sanoqli kun qolganda, qalin darsliklar va uzun kurslar faqat vaqtni oladi.</p>
+      </div>
+
+      <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+        
+        <!-- ПРОБЛЕМА (Mist surface) -->
+        <article class="brand-card bg-dark-card border border-dark-border rounded-3xl p-7 sm:p-10 flex flex-col gap-6 transition-all duration-300 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-dark-card-elevated border border-dark-border flex items-center justify-center text-text-heading" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"></path></svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary bg-dark-card-elevated border border-dark-border px-3.5 py-1.5 rounded-full" data-i18n="prob_tag">Odatiy yo‘l</span>
+          </div>
+
+          <h3 class="font-lilex font-extrabold text-2xl sm:text-[28px] leading-snug text-text-heading" data-i18n="prob_title">Nega yolg‘iz o‘rganish bunchalik cho‘ziladi</h3>
+
+          <ul class="flex flex-col gap-4 text-[15px]">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-dark-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="prob_i1_title">Bitta masala uchun bir oylik to‘lov.</strong> <span data-i18n="prob_i1_desc">Repetitorlar va kurslar hatto bitta laboratoriya kerak bo‘lsa ham bir necha haftalik paket sotadi.</span></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-dark-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="prob_i2_title">Darsliklar tili haddan tashqari murakkab.</strong> <span data-i18n="prob_i2_desc">Quruq nazariya chalg‘itadi, senga esa imtihon yoki dedlayngacha tez tushunish kerak.</span></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-dark-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="prob_i3_title">Biliming bekor yotibdi.</strong> <span data-i18n="prob_i3_desc">Murakkab mavzularni oson yechasan, lekin o‘quvchi qidirishga vaqt va kuch ketadi.</span></span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- РЕШЕНИЕ (Signature Deep Space #1C1853 card — Brandbook p. 4) -->
+        <article class="brand-deep-panel bg-[#1C1853] text-white rounded-3xl p-7 sm:p-10 flex flex-col gap-6 transition-all duration-300 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path></svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1C1853] bg-white px-3.5 py-1.5 rounded-full" data-i18n="sol_tag">SkillOrbit’da</span>
+          </div>
+
+          <h3 class="font-lilex font-extrabold text-2xl sm:text-[28px] leading-snug text-white" data-i18n="sol_title">Mavzuni yaqinda topshirgan talaba bilan bitta qo‘ng‘iroqda hal qil</h3>
+
+          <ul class="flex flex-col gap-4 text-[15px]">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-white shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-[#F3F2FA]/85 leading-relaxed"><strong class="text-white font-semibold" data-i18n="sol_i1_title">Faqat kerakli vaqt uchun to‘la.</strong> <span data-i18n="sol_i1_desc">Aniq masala, kod yoki biletni 30–60 daqiqada ko‘rib chiqasan va faqat shu uchrashuv uchun to‘laysan.</span></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-white shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-[#F3F2FA]/85 leading-relaxed"><strong class="text-white font-semibold" data-i18n="sol_i2_title">Tushunarli tilda izoh.</strong> <span data-i18n="sol_i2_desc">Bu fanni yaqinda o‘tgan talaba senga qisqa va amaliy yechim yo‘lini ko‘rsatadi.</span></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-white shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-[#F3F2FA]/85 leading-relaxed"><strong class="text-white font-semibold" data-i18n="sol_i3_title">Almashuv yoki daromad — tanlov senda.</strong> <span data-i18n="sol_i3_desc">Bilgan yo‘nalishingda yordam ber: mashg‘ulot uchun pul ol yoki ballarni yangi ko‘nikmalarga almashtir.</span></span>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILL SWAP EXAMPLES (Brandbook p. 4) ================= -->
+  <section id="swaps" class="w-full flex justify-center px-[24px] py-16 relative z-10">
+    <div class="w-full max-w-[1152px] flex flex-col items-center gap-10">
+      
+      <div class="w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="flex flex-col gap-3 max-w-[600px]">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-heading" data-i18n="swaps_eyebrow">ALMASHUV MISOLLARI</span>
+          <h2 class="font-lilex font-extrabold text-3xl md:text-5xl tracking-tight text-text-heading" data-i18n="swaps_title">Bilgan ko‘nikmangni almashtir</h2>
+          <p class="text-text-secondary text-[15px] md:text-base leading-relaxed" data-i18n="swaps_desc">Talabalar bir-biri bilan qanday ko‘nikma juftliklarini almashishini ko‘r.</p>
+        </div>
+
+        <!-- Фильтры категорий -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Категории обменов">
+          <button type="button" onclick="filterSwaps('all')" data-swap-filter="all" class="swap-filter-btn is-active text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-dark-border bg-dark-surface text-text-secondary hover:border-accent/50 transition-all cursor-pointer" data-i18n="swap_cat_all">Barchasi</button>
+          <button type="button" onclick="filterSwaps('code')" data-swap-filter="code" class="swap-filter-btn text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-dark-border bg-dark-surface text-text-secondary hover:border-accent/50 transition-all cursor-pointer" data-i18n="swap_cat_code">Kod</button>
+          <button type="button" onclick="filterSwaps('study')" data-swap-filter="study" class="swap-filter-btn text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-dark-border bg-dark-surface text-text-secondary hover:border-accent/50 transition-all cursor-pointer" data-i18n="swap_cat_study">O‘qish</button>
+          <button type="button" onclick="filterSwaps('lang')" data-swap-filter="lang" class="swap-filter-btn text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-dark-border bg-dark-surface text-text-secondary hover:border-accent/50 transition-all cursor-pointer" data-i18n="swap_cat_lang">Tillar</button>
+          <button type="button" onclick="filterSwaps('creative')" data-swap-filter="creative" class="swap-filter-btn text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-dark-border bg-dark-surface text-text-secondary hover:border-accent/50 transition-all cursor-pointer" data-i18n="swap_cat_creative">Ijod</button>
+        </div>
+      </div>
+
+      <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- Карточка 1: Фирменный пример из брендбука (Deep Space #1C1853) -->
+        <article data-swap-card data-categories="creative code" class="brand-deep-panel bg-[#1C1853] text-white rounded-3xl p-7 flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F3F2FA]/75" data-i18n="swap_c1_tag">INTERFEYSDAGI MISOL</span>
+              <span class="text-[11px] font-semibold text-white/90 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">45 min</span>
+            </div>
+            <h3 class="font-lilex font-extrabold text-2xl text-white leading-snug" data-i18n="swap_c1_title">Gitara ↔ Python</h3>
+            <p class="text-sm text-[#F3F2FA]/80 leading-relaxed" data-i18n="swap_c1_desc">Bilganingni boshqaga o‘rgat va xohlaganingni o‘rgan.</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/12">
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-[#F3F2FA]/75">UZ · RU · EN</span>
+            <a href="#waitlist" class="text-xs font-bold text-[#1C1853] bg-white hover:bg-[#F3F2FA] px-4 py-2 rounded-full transition-colors" data-i18n="swap_try_btn">Men ham xohlayman</a>
+          </div>
+        </article>
+
+        <!-- Карточка 2 -->
+        <article data-swap-card data-categories="code lang" class="brand-card bg-dark-card border border-dark-border rounded-3xl p-7 flex flex-col justify-between gap-6 hover:border-accent/40 transition-all duration-200 hover:-translate-y-0.5">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-dark-muted" data-i18n="swap_cat_code">Kod</span>
+              <span class="text-[11px] font-semibold text-text-heading bg-dark-card-elevated border border-dark-border px-2.5 py-0.5 rounded-full">45 min</span>
+            </div>
+            <h3 class="font-lilex font-extrabold text-2xl text-text-heading leading-snug" data-i18n="swap_c2_title">Python ↔ IELTS Speaking</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="swap_c2_desc">Jonli ingliz tili amaliyoti evaziga Python skriptlari va masalalarini ko‘rib chiqamiz.</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-dark-border">
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-dark-muted">RU · EN</span>
+            <a href="#waitlist" class="text-xs font-bold text-text-heading hover:underline" data-i18n="swap_try_btn">Men ham xohlayman</a>
+          </div>
+        </article>
+
+        <!-- Карточка 3 -->
+        <article data-swap-card data-categories="study creative" class="brand-card bg-dark-card border border-dark-border rounded-3xl p-7 flex flex-col justify-between gap-6 hover:border-accent/40 transition-all duration-200 hover:-translate-y-0.5">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-dark-muted" data-i18n="swap_cat_study">O‘qish</span>
+              <span class="text-[11px] font-semibold text-text-heading bg-dark-card-elevated border border-dark-border px-2.5 py-0.5 rounded-full">60 min</span>
+            </div>
+            <h3 class="font-lilex font-extrabold text-2xl text-text-heading leading-snug" data-i18n="swap_c3_title">Oliy matematika ↔ Figma UI</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="swap_c3_desc">Komponentlar va Auto Layout o‘rniga integrallar va qatorlarda yordam.</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-dark-border">
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-dark-muted">UZ · RU</span>
+            <a href="#waitlist" class="text-xs font-bold text-text-heading hover:underline" data-i18n="swap_try_btn">Men ham xohlayman</a>
+          </div>
+        </article>
+
+        <!-- Карточка 4 -->
+        <article data-swap-card data-categories="code lang" class="brand-card bg-dark-card border border-dark-border rounded-3xl p-7 flex flex-col justify-between gap-6 hover:border-accent/40 transition-all duration-200 hover:-translate-y-0.5">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-dark-muted" data-i18n="swap_cat_lang">Tillar</span>
+              <span class="text-[11px] font-semibold text-text-heading bg-dark-card-elevated border border-dark-border px-2.5 py-0.5 rounded-full">45 min</span>
+            </div>
+            <h3 class="font-lilex font-extrabold text-2xl text-text-heading leading-snug" data-i18n="swap_c4_title">C++ Algoritmlar ↔ English B2</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="swap_c4_desc">Ma’lumotlar tuzilmalari bo‘yicha laboratoriyalarni yopamiz va ingliz tilida erkin gaplashamiz.</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-dark-border">
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-dark-muted">EN · RU</span>
+            <a href="#waitlist" class="text-xs font-bold text-text-heading hover:underline" data-i18n="swap_try_btn">Men ham xohlayman</a>
+          </div>
+        </article>
+
+        <!-- Карточка 5 -->
+        <article data-swap-card data-categories="study" class="brand-card bg-dark-card border border-dark-border rounded-3xl p-7 flex flex-col justify-between gap-6 hover:border-accent/40 transition-all duration-200 hover:-translate-y-0.5">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-dark-muted" data-i18n="swap_cat_study">O‘qish</span>
+              <span class="text-[11px] font-semibold text-text-heading bg-dark-card-elevated border border-dark-border px-2.5 py-0.5 rounded-full">30 min</span>
+            </div>
+            <h3 class="font-lilex font-extrabold text-2xl text-text-heading leading-snug" data-i18n="swap_c5_title">Excel &amp; SQL ↔ Taqdimotlar</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="swap_c5_desc">Tartibli slayd tuzilmasi va dizayni evaziga jadvallar va SQL so‘rovlari.</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-dark-border">
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-dark-muted">UZ · RU · EN</span>
+            <a href="#waitlist" class="text-xs font-bold text-text-heading hover:underline" data-i18n="swap_try_btn">Men ham xohlayman</a>
+          </div>
+        </article>
+
+        <!-- Карточка 6 -->
+        <article data-swap-card data-categories="creative code" class="brand-card bg-dark-card border border-dark-border rounded-3xl p-7 flex flex-col justify-between gap-6 hover:border-accent/40 transition-all duration-200 hover:-translate-y-0.5">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-dark-muted" data-i18n="swap_cat_creative">Ijod</span>
+              <span class="text-[11px] font-semibold text-text-heading bg-dark-card-elevated border border-dark-border px-2.5 py-0.5 rounded-full">50 min</span>
+            </div>
+            <h3 class="font-lilex font-extrabold text-2xl text-text-heading leading-snug" data-i18n="swap_c6_title">Video montaj ↔ Frontend JS</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="swap_c6_desc">Sahifa tuzish va JavaScript asoslari evaziga dinamik montaj va rang korreksiyasi.</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-dark-border">
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-dark-muted">UZ · RU</span>
+            <a href="#waitlist" class="text-xs font-bold text-text-heading hover:underline" data-i18n="swap_try_btn">Men ham xohlayman</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROLES ================= -->
+  <section id="roles" class="w-full flex justify-center px-[24px] py-20 relative overflow-hidden">
+    <div class="w-full max-w-[1152px] flex flex-col items-center gap-12 relative z-10">
+      
+      <div class="text-center max-w-[640px] flex flex-col gap-3">
+        <h2 class="font-lilex font-extrabold text-3xl md:text-5xl tracking-tight text-text-heading" data-i18n="roles_title">Teng asosda o‘rgan va o‘rgat</h2>
+        <p class="text-text-secondary text-[15px] md:text-base leading-relaxed" data-i18n="roles_desc">SkillOrbit’da bugun savol berasan, ertaga esa o‘zing kuchli bo‘lgan mavzuni boshqalarga tushuntirasan.</p>
+      </div>
+
+      <div class="w-full relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        
+        <!-- Карточка 1 -->
+        <article class="lg:col-span-5 brand-card bg-dark-card border border-dark-border rounded-3xl p-7 sm:p-9 flex flex-col gap-6 hover:border-accent/40 transition-all duration-300 relative group">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-dark-card-elevated border border-dark-border flex items-center justify-center text-accent" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </div>
+
+            <div class="relative w-14 h-14 flex items-center justify-center select-none" aria-hidden="true" data-anim>
+              <div class="orbit-dashed-outer absolute inset-0 border border-dashed rounded-full micro-orbit-cw">
+                <div class="micro-planet-top absolute w-3.5 h-3.5 rounded-full bg-[#1C1853] ring-2 ring-white"></div>
+                <div class="micro-planet-bottom absolute w-3 h-3 rounded-full bg-[#6B63C7]"></div>
+              </div>
+              <div class="w-6 h-6 rounded-full bg-dark-card-elevated border border-accent/40 flex items-center justify-center">
+                <span class="text-[10px] font-bold text-text-heading">S</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="font-lilex font-extrabold text-2xl sm:text-[26px] text-text-heading flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span data-i18n="role1_title">O‘rganishni xohlayman</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-accent-fg bg-accent px-3 py-1 rounded-full">Learner</span>
+          </h3>
+
+          <ul class="flex flex-col gap-4 text-[15px]">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="role1_i1_title">Oddiy tilda:</strong> <span data-i18n="role1_i1_desc">Oliy matematika, algoritmlar yoki Figma quruq konspektdan emas, real misollarda tushuntiriladi.</span></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="role1_i2_title">Ochiq baholar:</strong> <span data-i18n="role1_i2_desc">Avval shug‘ullangan talabalarning fikrlari va reytingi asosida sherik tanlaysan.</span></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="role1_i3_title">Dedlaynga tezkor yordam:</strong> <span data-i18n="role1_i3_desc">Nazorat ishi, laboratoriya yoki imtihonga 1–2 ta qo‘ng‘iroqda tayyorlanasan.</span></span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Центральные P2P-стрелки -->
+        <div class="lg:col-span-2 flex flex-col items-center justify-center py-2 lg:py-0 select-none">
+          <div class="hidden lg:flex flex-col items-center gap-3 w-full" data-anim>
+            <svg class="w-full h-24 overflow-visible" viewBox="0 0 160 80" fill="none">
+              <path d="M 10 25 C 60 5, 100 5, 150 25" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="flow-green text-accent" />
+              <polygon points="148,18 158,27 146,31" fill="currentColor" class="text-accent" />
+              <path d="M 150 55 C 100 75, 60 75, 10 55" stroke="#5B53B8" stroke-width="2.5" stroke-linecap="round" class="flow-blue" />
+              <polygon points="12,49 2,54 14,62" fill="#5B53B8" />
+            </svg>
+            <div class="bg-dark-card-elevated border border-dark-border px-3.5 py-1.5 rounded-full shadow-sm">
+              <span class="text-[10px] font-bold tracking-[0.16em] text-text-heading uppercase">P2P EXCHANGE</span>
+            </div>
+          </div>
+
+          <div class="flex lg:hidden items-center justify-center gap-3 py-2">
+            <div class="w-10 h-px bg-dark-border"></div>
+            <span class="text-[10px] font-bold tracking-[0.16em] text-text-heading uppercase">P2P</span>
+            <div class="w-10 h-px bg-dark-border"></div>
+          </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <article class="lg:col-span-5 brand-card bg-dark-card border border-dark-border rounded-3xl p-7 sm:p-9 flex flex-col gap-6 hover:border-accent/40 transition-all duration-300 relative group">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-dark-card-elevated border border-dark-border flex items-center justify-center text-accent" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"></path></svg>
+            </div>
+            <div class="relative w-14 h-14 flex items-center justify-center select-none" aria-hidden="true" data-anim>
+              <div class="orbit-dashed-outer absolute inset-0 border border-dashed rounded-full micro-orbit-ccw">
+                <div class="micro-planet-right absolute w-3.5 h-3.5 rounded-full bg-[#5B53B8] ring-2 ring-white"></div>
+                <div class="micro-planet-left absolute w-3 h-3 rounded-full bg-[#1C1853]"></div>
+              </div>
+              <div class="w-6 h-6 rounded-full bg-dark-card-elevated border border-accent/40 flex items-center justify-center">
+                <span class="text-[10px] font-bold text-text-heading">S</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="font-lilex font-extrabold text-2xl sm:text-[26px] text-text-heading flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span data-i18n="role2_title">Bilim ulashishni xohlayman</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-text-heading bg-dark-card-elevated border border-dark-border px-3 py-1 rounded-full">Mentor</span>
+          </h3>
+
+          <ul class="flex flex-col gap-4 text-[15px]">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="role2_i1_title">Mavzuni chuqurroq tushunasan:</strong> <span data-i18n="role2_i1_desc">Yechimni boshqaga tushuntirganingda, mayda detallarda ham adashmay qolasan.</span></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="role2_i2_title">Mentorlik tajribasi:</strong> <span data-i18n="role2_i2_desc">Fikrni aniq yetkazish va natijaga olib borishni o‘rganasan. Bu har qanday jamoada qadrlanadi.</span></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              <span class="text-text-secondary leading-relaxed"><strong class="text-text-primary font-semibold" data-i18n="role2_i3_title">Daromad yoki yangi ko‘nikmalar:</strong> <span data-i18n="role2_i3_desc">O‘tkazgan darslaring uchun haq ol yoki boshqa fanlar uchun ball to‘pla.</span></span>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT TEASER & COURSES ECOSYSTEM ================= -->
+  <section id="platform" class="w-full flex justify-center px-[24px] py-16 relative z-10">
+    <div class="w-full max-w-[1152px] grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+      
+      <!-- Левая часть (7 cols): Продуктовый тизер (превью сессии обмена) -->
+      <div class="lg:col-span-7 brand-card bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-dark-muted" data-i18n="teaser_eyebrow">MAHSULOT TIZERI</span>
+          <h2 class="font-lilex font-extrabold text-2xl sm:text-3xl text-text-heading" data-i18n="teaser_title">SkillOrbit mashg‘uloti qanday ko‘rinadi</h2>
+        </div>
+
+        <!-- Мини-интерфейс комнаты обмена -->
+        <div class="bg-dark-card-elevated border border-dark-border rounded-2xl p-5 flex flex-col gap-5 shadow-[0_6px_24px_rgba(28,24,83,0.05)]">
+          <!-- Верхняя панель сессии -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-dark-border">
+            <div class="flex items-center gap-3">
+              <div class="flex -space-x-2">
+                <div class="w-9 h-9 rounded-full bg-[#1C1853] text-white text-xs font-bold flex items-center justify-center ring-2 ring-dark-card-elevated">A</div>
+                <div class="w-9 h-9 rounded-full bg-[#5B53B8] text-white text-xs font-bold flex items-center justify-center ring-2 ring-dark-card-elevated">M</div>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-text-heading" data-i18n="teaser_pair">Python ↔ Figma UI</span>
+                <span class="text-[11px] text-dark-muted" data-i18n="teaser_meta">1-ga-1 · Ichki xona · UZ / RU / EN</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-text-heading bg-dark-surface border border-dark-border px-3 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-[#1C1853] dark:bg-[#B8B3F5]"></span>
+                45:00
+              </span>
+            </div>
+          </div>
+
+          <!-- Превью рабочей области (Код + Доска) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-xl bg-[#0A0A12] text-[#F3F2FA] p-4 font-mono text-xs leading-relaxed flex flex-col gap-2">
+              <div class="flex items-center justify-between text-[10px] text-[#F3F2FA]/55 uppercase tracking-wider">
+                <span>main.py</span>
+                <span>Live Code</span>
+              </div>
+              <code>def binary_search(arr, x):</code>
+              <code class="pl-3 text-[#B8B3F5]">lo, hi = 0, len(arr) - 1</code>
+              <code class="pl-3 text-[#F3F2FA]/75">while lo &lt;= hi: ...</code>
+            </div>
+
+            <div class="rounded-xl bg-dark-surface border border-dark-border p-4 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-dark-muted uppercase tracking-wider">
+                <span data-i18n="teaser_board_label">Doska va qaydlar</span>
+                <span>P2P</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="h-2.5 w-3/4 rounded-full bg-accent/20"></div>
+                <div class="h-2.5 w-1/2 rounded-full bg-accent/12"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-text-heading pt-2 border-t border-dark-border">
+                <span data-i18n="teaser_escrow">To‘lov uchrashuv tugaguncha himoyalangan</span>
+                <span>✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая часть (5 cols): Экосистема курсов (из миссии брендбука стр. 1) -->
+      <div class="lg:col-span-5 brand-deep-panel bg-[#1C1853] text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-8 relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full border border-dashed border-white/15" aria-hidden="true"></div>
+
+        <div class="flex flex-col gap-4 z-10">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F3F2FA]/75" data-i18n="courses_eyebrow">O‘SISH EKOTIZIMI</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#1C1853] bg-white px-3 py-1 rounded-full" data-i18n="courses_badge">TEZ KUNDA</span>
+          </div>
+
+          <h2 class="font-lilex font-extrabold text-2xl sm:text-3xl text-white leading-snug" data-i18n="courses_title">Avval almashuv. Keyin platformadagi kurslar</h2>
+
+          <p class="text-sm text-[#F3F2FA]/80 leading-relaxed" data-i18n="courses_desc">SkillOrbit bosqichma-bosqich o‘sishga yordam beradi: jonli ko‘nikma almashishdan boshlaysan, chuqurroq o‘rganishga tayyor bo‘lsang kurslarga o‘tasan.</p>
+        </div>
+
+        <div class="flex flex-col gap-3 z-10">
+          <div class="rounded-2xl bg-white/8 border border-white/12 p-4 flex items-start gap-3">
+            <span class="font-lilex text-sm font-extrabold text-white/60">01</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-sm font-bold text-white" data-i18n="courses_s1_title">1-ga-1 ko‘nikma almashish</span>
+              <span class="text-xs text-[#F3F2FA]/75" data-i18n="courses_s1_desc">Aniq masala yoki mavzuni tengdosh bilan bitta qo‘ng‘iroqda tahlil qilish.</span>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-white/8 border border-white/12 p-4 flex items-start gap-3">
+            <span class="font-lilex text-sm font-extrabold text-white/60">02</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-sm font-bold text-white" data-i18n="courses_s2_title">Platformadagi kurslar</span>
+              <span class="text-xs text-[#F3F2FA]/75" data-i18n="courses_s2_desc">Hamjamiyat mentorlaridan tizimli o‘sish uchun bosqichma-bosqich dasturlar.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="z-10">
+          <a href="#waitlist" class="inline-flex items-center justify-center bg-white hover:bg-[#F3F2FA] text-[#1C1853] text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors" data-i18n="btn_start">ALMASHISHNI BOSHLASH</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section id="process" class="w-full flex justify-center px-[24px] py-16 relative z-10">
+    <div class="w-full max-w-[1152px] flex flex-col items-center gap-12">
+      
+      <div class="text-center max-w-[640px] flex flex-col gap-3">
+        <h2 class="font-lilex font-extrabold text-3xl md:text-5xl tracking-tight text-text-heading" data-i18n="proc_title">Mashg‘ulot qanday o‘tadi</h2>
+        <p class="text-text-secondary text-[15px] md:text-base leading-relaxed" data-i18n="proc_desc">Savoldan aniq natijagacha to‘rtta oddiy qadam</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
+        <!-- Шаг 1 -->
+        <article class="brand-card bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-7 flex flex-col gap-6 hover:border-accent/40 transition-colors duration-200">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-dark-card-elevated border border-dark-border flex items-center justify-center text-accent" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
+            </div>
+            <span class="step-num font-lilex text-3xl font-extrabold">01</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="text-base font-bold text-text-heading" data-i18n="proc_s1_title">Mavzu va sherikni tanla</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="proc_s1_desc">Fan yoki vazifani yoz va kerakli tajriba hamda tilga mos talabani top.</p>
+          </div>
+        </article>
+
+        <!-- Шаг 2 -->
+        <article class="brand-card bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-7 flex flex-col gap-6 hover:border-accent/40 transition-colors duration-200">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-dark-card-elevated border border-dark-border flex items-center justify-center text-accent" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"></path></svg>
+            </div>
+            <span class="step-num font-lilex text-3xl font-extrabold">02</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="text-base font-bold text-text-heading" data-i18n="proc_s2_title">Uchrashuvni band qil</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="proc_s2_desc">Mablag‘ dars tugaguncha muzlatib turiladi, shuning uchun ikki tomon ham xotirjam bo‘ladi.</p>
+          </div>
+        </article>
+
+        <!-- Шаг 3 -->
+        <article class="brand-card bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-7 flex flex-col gap-6 hover:border-accent/40 transition-colors duration-200">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-dark-card-elevated border border-dark-border flex items-center justify-center text-accent" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"></path></svg>
+            </div>
+            <span class="step-num font-lilex text-3xl font-extrabold">03</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="text-base font-bold text-text-heading" data-i18n="proc_s3_title">Qo‘ng‘iroq qil va yechim top</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="proc_s3_desc">Ichki qo‘ng‘iroq, interaktiv doska va umumiy kod muharriri bitta oynada.</p>
+          </div>
+        </article>
+
+        <!-- Шаг 4 -->
+        <article class="brand-card bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-7 flex flex-col gap-6 hover:border-accent/40 transition-colors duration-200">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-dark-card-elevated border border-dark-border flex items-center justify-center text-accent" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385c.116.488-.42.88-.844.628l-4.725-2.81a.563.563 0 00-.58 0l-4.725 2.81c-.424.252-.96-.14-.844-.628l1.285-5.385a.563.563 0 00-.182-.557l-4.204-3.602c-.38-.325-.178-.948.32-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"></path></svg>
+            </div>
+            <span class="step-num font-lilex text-3xl font-extrabold">04</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="text-base font-bold text-text-heading" data-i18n="proc_s4_title">Natijani tasdiqla</h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n="proc_s4_desc">Darsdan so‘ng mentor to‘lov va profil bahosini oladi, sen esa mavzuni yopasan.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WAITLIST CTA (Signature Deep Space #1C1853 — Brandbook p. 1 & 4) ================= -->
+  <section id="waitlist" class="w-full flex justify-center px-[24px] pt-10 pb-24 relative z-10">
+    <div class="brand-deep-panel bg-[#1C1853] text-white w-full max-w-[1152px] rounded-[32px] p-8 sm:p-14 lg:p-16 flex flex-col items-center text-center gap-10 relative overflow-hidden">
+      
+      <!-- Декоративная геометрическая орбита на фоне (тонкая, в духе бренда) -->
+      <div class="pointer-events-none absolute -right-24 -bottom-24 w-80 h-80 rounded-full border border-dashed border-white/12" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -left-20 -top-20 w-64 h-64 rounded-full border border-white/8" aria-hidden="true"></div>
+
+      <div class="flex flex-col items-center gap-4 max-w-[680px] z-10">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F3F2FA]/75" data-i18n="cta_eyebrow">ERTA KIRISH · SKILLORBIT</span>
+        <h2 class="font-lilex font-extrabold text-2xl sm:text-4xl md:text-5xl tracking-tight leading-[1.12] text-white" data-i18n="cta_title">Ishga tushishdan oldin joyingni band qil</h2>
+        <p class="text-[#F3F2FA]/80 text-sm sm:text-base leading-relaxed max-w-[540px]" data-i18n="cta_desc">Ilk ishtirokchilar qatoriga kirish va mentorlar bilan boshlang‘ich mashg‘ulotlar uchun bonus ball olish uchun pochtangni qoldir.</p>
+      </div>
+
+      <form id="cta-form" class="w-full max-w-[490px] z-10">
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full">
+          <label for="cta-email-input" class="sr-only">Ваш email</label>
+          <input 
+            id="cta-email-input"
+            type="email" 
+            name="email"
+            autocomplete="email"
+            inputmode="email"
+            data-i18n-placeholder="ph_email"
+            placeholder="you@email.com" 
+            class="w-full sm:flex-1 bg-white/10 border border-white/20 focus:border-white focus:bg-white/15 text-white placeholder:text-white/55 text-base sm:text-sm rounded-2xl px-5 py-3.5 outline-none transition-all"
+            required
+          >
+          <button 
+            type="submit" 
+            class="w-full sm:w-auto bg-white hover:bg-[#F3F2FA] text-[#1C1853] text-xs font-extrabold uppercase tracking-wider px-7 py-4 rounded-2xl transition-all duration-200 cursor-pointer disabled:opacity-50 whitespace-nowrap shadow-[0_8px_24px_rgba(10,10,18,0.22)]"
+            data-i18n="btn_waitlist"
+          >ERTA KIRISH OLISH</button>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-safe w-full border-t border-dark-border bg-dark-main flex justify-center px-4 sm:px-6 pt-12 pb-8 relative z-10 transition-colors duration-300">
+    <div class="w-full max-w-[1152px] flex flex-col gap-10">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <!-- Brand -->
+        <div class="md:col-span-5 flex flex-col gap-4">
+          <a href="#" class="inline-flex items-center gap-3 w-fit">
+            <div class="w-10 h-10 rounded-xl bg-white border border-dark-border flex items-center justify-center p-2 shadow-[0_2px_8px_rgba(28,24,83,0.06)] shrink-0" aria-hidden="true">
+              <img src="/favicon.svg" alt="SkillOrbit" class="w-full h-full object-contain">
+            </div>
+            <div class="flex flex-col">
+              <span class="text-text-heading font-extrabold text-lg leading-tight tracking-tight">SkillOrbit</span>
+              <span class="text-dark-muted text-[9px] font-semibold tracking-[0.14em] uppercase leading-tight mt-0.5" data-i18n="slogan">SKILLS MOVE YOU FORWARD</span>
+            </div>
+          </a>
+          <p class="text-sm text-text-secondary max-w-[340px] leading-relaxed" data-i18n="footer_mission">Odamlar ko‘nikma almashadigan va kurslar topadigan platforma.</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-dark-muted" data-i18n="footer_nav_title">Navigatsiya</span>
+          <div class="flex flex-col gap-2 text-sm">
+            <a href="#problem-solution" class="text-text-secondary hover:text-text-heading transition-colors w-fit" data-i18n="nav_problem">Nega SkillOrbit</a>
+            <a href="#swaps" class="text-text-secondary hover:text-text-heading transition-colors w-fit" data-i18n="nav_swaps">Almashuv misollari</a>
+            <a href="#roles" class="text-text-secondary hover:text-text-heading transition-colors w-fit" data-i18n="nav_roles">O‘rganish va o‘rgatish</a>
+            <a href="#process" class="text-text-secondary hover:text-text-heading transition-colors w-fit" data-i18n="nav_process">Qanday ishlaydi</a>
+          </div>
+        </div>
+
+        <!-- Contacts -->
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-dark-muted" data-i18n="footer_contact_title">Aloqa</span>
+          <div class="flex flex-col gap-2 text-sm">
+            <a href="mailto:waitlist@skillorbit.xyz" class="text-text-secondary hover:text-text-heading transition-colors w-fit">waitlist@skillorbit.xyz</a>
+            <a href="https://www.instagram.com/skillorbit.uz?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-text-heading transition-colors w-fit">Instagram · @skillorbit.uz</a>
+            <span class="text-xs font-semibold tracking-[0.16em] text-dark-muted uppercase mt-1">UZ · RU · EN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-dark-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-dark-muted">
+        <div>
+          <span class="font-bold text-text-heading">SkillOrbit</span> <span data-i18n="footer_rights">© 2026. SKILLS MOVE YOU FORWARD</span>
+        </div>
+        <span>skillorbit.xyz</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script src="/script.js?v=8" defer></script>
+
+</body>
+</html>

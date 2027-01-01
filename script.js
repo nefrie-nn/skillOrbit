@@ -464,9 +464,33 @@ function toggleLangDropdown(event) {
   if (domCache.langBtn) domCache.langBtn.setAttribute("aria-expanded", String(isHidden));
 }
 
+function getPageLang() {
+  const path = window.location.pathname || "/";
+  if (path === "/uz" || path.startsWith("/uz/")) return "uz";
+  if (path === "/en" || path.startsWith("/en/")) return "en";
+  const docLang = (document.documentElement.lang || "").toLowerCase();
+  return translations[docLang] ? docLang : "ru";
+}
+
 function selectLang(lang) {
-  setLang(lang);
+  const normalizedLang = translations[lang] ? lang : "ru";
+  safeStorageSet("so_lang", normalizedLang);
   closeLangDropdown();
+
+  const targetPaths = { ru: "/", uz: "/uz/", en: "/en/" };
+  const targetPath = targetPaths[normalizedLang];
+  const currentLang = getPageLang();
+
+  if (
+    (window.location.protocol === "http:" || window.location.protocol === "https:") &&
+    normalizedLang !== currentLang &&
+    targetPath
+  ) {
+    window.location.href = targetPath + (window.location.hash || "");
+    return;
+  }
+
+  setLang(normalizedLang);
 }
 
 document.addEventListener("click", (e) => {
@@ -626,8 +650,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = safeStorageGet("so_theme") || "light";
   applyTheme(savedTheme);
 
-  const savedLang = safeStorageGet("so_lang") || "ru";
-  setLang(savedLang);
+  const pageLang = getPageLang();
+  setLang(pageLang);
 
   const heroForm = document.getElementById("hero-form");
   const ctaForm = document.getElementById("cta-form");
