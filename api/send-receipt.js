@@ -98,33 +98,55 @@ export default async function handler(req, res) {
       resend.emails.send({
         from: senderEmail,
         to: [cleanEmail],
-        subject: "Добро пожаловать в лист ожидания SkillOrbit 🚀",
+        subject: "Место в раннем доступе SkillOrbit за тобой",
         html: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px; background-color: #0b0a14; color: #ffffff; border-radius: 16px; border: 1px solid #211f3d;">
-            <h2 style="margin: 0 0 16px; font-size: 22px; color: #3DFF9C;">Ты в списке раннего доступа SkillOrbit!</h2>
-            <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: #b4b3cf;">
-              Спасибо за регистрацию! Мы зафиксировали адрес <strong style="color: #ffffff;">${cleanEmail}</strong> и сообщим тебе одним из первых, когда откроем доступ к платформе P2P-обмена знаниями.
-            </p>
-            <div style="margin: 28px 0;">
-              <a href="${siteUrl}" style="display: inline-block; padding: 12px 22px; background-color: #3DFF9C; color: #0b0a14; font-weight: 700; font-size: 14px; text-decoration: none; border-radius: 10px;">
-                Вернуться на SkillOrbit
-              </a>
+          <div style="background-color: #F3F2FA; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;">
+            <div style="max-width: 560px; margin: 0 auto; background-color: #FFFFFF; border-radius: 24px; border: 1px solid #E3E1F2; overflow: hidden;">
+              <div style="background-color: #1C1853; padding: 28px 32px;">
+                <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 242, 250, 0.72); margin-bottom: 10px;">
+                  EARLY ACCESS · SKILLORBIT
+                </div>
+                <h1 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800; color: #FFFFFF;">
+                  Место в раннем доступе за тобой
+                </h1>
+              </div>
+
+              <div style="padding: 32px;">
+                <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: #0A0A12;">
+                  Привет. Мы добавили адрес <strong style="color: #1C1853;">${cleanEmail}</strong> в первую волну участников SkillOrbit.
+                </p>
+                <p style="margin: 0 0 24px; font-size: 15px; line-height: 1.65; color: #3B3954;">
+                  Как только откроем платформу, напишем тебе первым. Сможешь обмениваться навыками с однокурсниками, разбирать сложные темы за один созвон и получить стартовые бонусные баллы на первые занятия.
+                </p>
+
+                <div style="margin: 28px 0;">
+                  <a href="${siteUrl}" style="display: inline-block; padding: 14px 26px; background-color: #1C1853; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 999px;">
+                    Перейти на SkillOrbit
+                  </a>
+                </div>
+
+                <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid #E3E1F2;">
+                  <p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #1C1853;">
+                    SkillOrbit · SKILLS MOVE YOU FORWARD
+                  </p>
+                  <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #656380;">
+                    Если письмо пришло по ошибке и ты не оставлял заявку на <a href="${siteUrl}" style="color: #1C1853; text-decoration: underline;">skillorbit.xyz</a>, просто проигнорируй его.
+                  </p>
+                </div>
+              </div>
             </div>
-            <p style="margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #211f3d; font-size: 12px; color: #8e8ea8;">
-              Если вы не оставляли заявку на ${siteUrl}, просто проигнорируйте это письмо.
-            </p>
           </div>
         `,
       }),
       resend.emails.send({
         from: senderEmail,
         to: [adminEmail],
-        subject: "🚀 Новый подписчик в SkillOrbit Waitlist!",
+        subject: "Новая заявка в ранний доступ SkillOrbit",
         html: `
-          <div style="font-family: Arial, sans-serif; padding: 20px; line-height: 1.6;">
-            <h2>Новая уникальная заявка на сайте!</h2>
-            <p>Email пользователя: <strong>${cleanEmail}</strong></p>
-            <p>Дата заявки: ${new Date().toLocaleString("ru-RU", { timeZone: "Asia/Tashkent" })}</p>
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 20px; line-height: 1.6; color: #0A0A12;">
+            <h2 style="margin: 0 0 12px; color: #1C1853;">Новая уникальная заявка на сайте</h2>
+            <p style="margin: 0 0 8px;">Email пользователя: <strong>${cleanEmail}</strong></p>
+            <p style="margin: 0; color: #656380;">Дата заявки: ${new Date().toLocaleString("ru-RU", { timeZone: "Asia/Tashkent" })}</p>
           </div>
         `,
       }),
