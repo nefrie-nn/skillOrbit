@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://skillorbit.xyz/sitemap.xml
+Sitemap: https://www.skillorbit.xyz/sitemap.xml
